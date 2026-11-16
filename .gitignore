@@ -1,0 +1,106 @@
+# ==========================================
+# Sree Anbu Jewellers & Finance - .gitignore
+# ==========================================
+
+# Operating System Files
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# IDE / Editor Files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+.fleet/
+
+# Logs & Diagnostics
+*.log
+boot.log
+boot_err.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Backend (Java / Spring Boot / Maven)
+# ==========================================
+backend/target/
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+hs_err_pid*
+replay_pid*
+
+# Local Runtime Data & Databases
+backend/data/db/*.db
+backend/data/db/*.db-wal
+backend/data/db/*.db-shm
+backend/data/photos/*
+backend/data/bills/*
+backend/data/backups/*
+data/
+*.db
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Frontend (Node / Vite / React / TypeScript)
+# ==========================================
+frontend/node_modules/
+**/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.cache/
+frontend/build/
+*.tsbuildinfo
+.eslintcache
+
+# Environment variables & local configs
+.env
+.env.local
+.env.*.local
+*.local
+
+# ==========================================
+# Tauri / Rust Build Artifacts
+# ==========================================
+frontend/src-tauri/target/
+**/src-tauri/target/
+frontend/src-tauri/WixTools/
+frontend/src-tauri/gen/
+Cargo.lock
+

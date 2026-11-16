@@ -1,0 +1,29 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: saj-billing-backend
+  datasource:
+    driver-class-name: org.sqlite.JDBC
+    url: jdbc:sqlite:./data/db/saj_billing.db
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+saj:
+  storage:
+    base-dir: ./data
+    low-disk-space-threshold-mb: 2048
+
+logging:
+  level:
+    root: INFO
+    com.saj.billing: DEBUG
+    org.hibernate.SQL: WARN
+
