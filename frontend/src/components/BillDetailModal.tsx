@@ -186,33 +186,22 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
           id="printable-bill-area"
           className="p-8 sm:p-10 overflow-y-auto bg-white text-slate-900 space-y-6 print:p-0 print:space-y-4 print:text-black print:overflow-visible font-body"
         >
-          {/* Business Header with Official Logo & Bilingual Titles */}
+          {/* Business Header with Official Logo */}
           <div className="text-center border-b-2 border-slate-900 pb-4 relative avoid-break">
-            <div className="flex flex-col items-center justify-center gap-2">
-              <div className="h-16 sm:h-20 w-auto max-w-[300px] flex items-center justify-center overflow-hidden flex-shrink-0">
+            <div className="flex flex-col items-center justify-center">
+              <div className="h-20 sm:h-24 w-auto max-w-[340px] flex items-center justify-center overflow-hidden flex-shrink-0">
                 {!logoError ? (
                   <img
                     src={sajLogo}
                     alt="Sree Anbu Jewellers Logo"
-                    className="h-full w-auto max-h-20 object-contain"
+                    className="h-full w-auto max-h-24 object-contain"
                     onError={() => setLogoError(true)}
                   />
                 ) : (
-                  <div className="w-16 h-12 rounded-lg bg-brand-indigo text-white flex items-center justify-center font-title font-bold text-sm">
+                  <div className="w-20 h-12 rounded-lg bg-brand-indigo text-white flex items-center justify-center font-title font-bold text-sm">
                     SAJ
                   </div>
                 )}
-              </div>
-              <div className="text-center">
-                <h1 className="font-title text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
-                  ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்
-                </h1>
-                <p className="font-title text-xs font-extrabold text-slate-800 uppercase tracking-widest mt-0.5">
-                  SREE ANBU JEWELLERS & FINANCE • GOVT APPROVED PAWN BROKERS
-                </p>
-                <p className="font-title text-[11px] text-slate-600 font-medium mt-0.5">
-                  அடகு ரசீது / PAWN BILL
-                </p>
               </div>
             </div>
 

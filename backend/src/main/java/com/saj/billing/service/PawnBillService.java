@@ -265,9 +265,10 @@ public class PawnBillService {
         sb.append("<div class='header'>");
         if (logoDataUri != null) {
             sb.append("<img src='").append(logoDataUri).append("' alt='Sree Anbu Jewellers Logo' class='logo' />");
+        } else {
+            sb.append("<h1 class='title'>ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்</h1>")
+              .append("<div class='subtitle'>SREE ANBU JEWELLERS & FINANCE – PAWN BILL</div>");
         }
-        sb.append("<h1 class='title'>ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்</h1>")
-          .append("<div class='subtitle'>SREE ANBU JEWELLERS & FINANCE – PAWN BILL</div>");
 
         if (isDuplicate || Boolean.TRUE.equals(bill.getIsDuplicate())) {
             sb.append("<div class='duplicate-badge'>DUPLICATE / மறுபிரதி</div>");
