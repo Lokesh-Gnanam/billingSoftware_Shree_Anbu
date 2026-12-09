@@ -1,24 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Meera+Inimai&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+.dm-sans-body {
+  font-family: "DM Sans", "Meera Inimai", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.dm-sans-heading {
+  font-family: "DM Sans", "Meera Inimai", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-style: normal;
+}
+
+.meera-inimai-regular {
+  font-family: "Meera Inimai", "DM Sans", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
 @layer base {
   :root {
     --color-brand-bg: #FFFFFF;
-    --color-brand-accent: #99E195;
-    --color-brand-primary: #3C7C4C;
-    --color-brand-text: #23452D;
-    --color-brand-secondary: #66756A;
-    --color-brand-surface: #F3FAF2;
-    --color-brand-border: #DCEBDD;
+    --color-brand-primary: #9368B7;
+    --color-brand-indigo: #231651;
+    --color-brand-umber: #593D3B;
+    --color-brand-mint: #D6FFF6;
+    --color-brand-gold: #E9C46A;
+    --color-brand-accent: #D6FFF6;
+    --color-brand-text: #231651;
+    --color-brand-secondary: #593D3B;
+    --color-brand-surface: #F7F4FB;
+    --color-brand-border: #E4DAEF;
+    --font-title: "DM Sans", "Meera Inimai", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-body: "DM Sans", "Meera Inimai", -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   }
 
+  html,
   body {
     background-color: #FFFFFF;
-    color: #23452D;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    color: #231651;
+    font-family: var(--font-body);
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  input,
+  select,
+  textarea,
+  button,
+  table,
+  th,
+  td {
+    font-family: inherit;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-title);
   }
 }
 
@@ -28,14 +74,14 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F3FAF2;
+  background: #F7F4FB;
 }
 ::-webkit-scrollbar-thumb {
-  background: #DCEBDD;
+  background: #E4DAEF;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #3C7C4C;
+  background: #9368B7;
 }
 
 @media print {
@@ -47,7 +93,21 @@
   body {
     background: #FFFFFF !important;
     color: #000000 !important;
+    font-family: var(--font-body) !important;
     font-size: 11pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #printable-bill-area {
+    font-family: var(--font-body) !important;
+  }
+
+  #printable-bill-area h1,
+  #printable-bill-area h2,
+  #printable-bill-area h3,
+  #printable-bill-area .font-title {
+    font-family: var(--font-title) !important;
   }
 
   .no-print {

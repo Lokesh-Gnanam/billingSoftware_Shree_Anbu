@@ -94,12 +94,12 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
-      <div className="bg-white border border-brand-border rounded-2xl w-full max-w-4xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto print:static print:inset-auto print:bg-white print:backdrop-blur-none print:p-0 print:block print:overflow-visible">
+      <div className="bg-white border border-brand-border rounded-2xl w-full max-w-4xl max-h-[94vh] flex flex-col shadow-2xl overflow-hidden print:max-w-none print:max-h-none print:border-0 print:rounded-none print:shadow-none print:overflow-visible print:block">
         {/* Modal Action Header (Excluded from Print) */}
         <div className="px-6 py-4 border-b border-brand-border flex items-center justify-between bg-white no-print">
           <div className="flex items-center gap-3">
-            <h3 className="text-base font-bold text-brand-text">
+            <h3 className="font-title text-base font-bold text-brand-text">
               ரசீது முன்னோட்டம் (Pawn Bill Preview)
             </h3>
             {bill.isDuplicate && (
@@ -120,7 +120,7 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
               onClick={handlePrint}
               className="flex items-center gap-1.5 px-4 py-2 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs rounded-xl shadow-sm transition"
             >
-              <Printer className="w-4 h-4 text-brand-accent" />
+              <Printer className="w-4 h-4 text-brand-gold" />
               <span>அச்சிடு (Print A4)</span>
             </button>
 
@@ -184,33 +184,33 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
         {/* Printable Bill Paper View (A4 dimensions, pure white, crisp typography) */}
         <div
           id="printable-bill-area"
-          className="p-8 sm:p-10 overflow-y-auto bg-white text-slate-900 space-y-6 print:p-0 print:space-y-4 print:text-black font-sans"
+          className="p-8 sm:p-10 overflow-y-auto bg-white text-slate-900 space-y-6 print:p-0 print:space-y-4 print:text-black print:overflow-visible font-body"
         >
           {/* Business Header with Official Logo & Bilingual Titles */}
           <div className="text-center border-b-2 border-slate-900 pb-4 relative avoid-break">
-            <div className="flex items-center justify-center gap-4">
-              <div className="h-16 w-16 flex items-center justify-center overflow-hidden flex-shrink-0">
+            <div className="flex flex-col items-center justify-center gap-2">
+              <div className="h-16 sm:h-20 w-auto max-w-[300px] flex items-center justify-center overflow-hidden flex-shrink-0">
                 {!logoError ? (
                   <img
                     src={sajLogo}
                     alt="Sree Anbu Jewellers Logo"
-                    className="h-full w-full object-contain"
+                    className="h-full w-auto max-h-20 object-contain"
                     onError={() => setLogoError(true)}
                   />
                 ) : (
-                  <div className="w-14 h-14 rounded-lg bg-emerald-800 text-white flex items-center justify-center font-bold text-sm">
+                  <div className="w-16 h-12 rounded-lg bg-brand-indigo text-white flex items-center justify-center font-title font-bold text-sm">
                     SAJ
                   </div>
                 )}
               </div>
               <div className="text-center">
-                <h1 className="text-2xl font-black text-slate-950 tracking-tight">
+                <h1 className="font-title text-xl sm:text-2xl font-bold text-slate-950 tracking-tight">
                   ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்
                 </h1>
-                <p className="text-xs font-extrabold text-slate-800 uppercase tracking-widest mt-0.5">
+                <p className="font-title text-xs font-extrabold text-slate-800 uppercase tracking-widest mt-0.5">
                   SREE ANBU JEWELLERS & FINANCE • GOVT APPROVED PAWN BROKERS
                 </p>
-                <p className="text-[11px] text-slate-600 font-medium">
+                <p className="font-title text-[11px] text-slate-600 font-medium mt-0.5">
                   அடகு ரசீது / PAWN BILL
                 </p>
               </div>
@@ -234,7 +234,7 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
               </div>
               <div>
                 <span className="font-semibold text-slate-600">அடகு எண் (Pawn No): </span>
-                <span className="font-black text-base text-emerald-900 block mt-0.5">
+                <span className="font-black text-base text-brand-indigo print:text-black block mt-0.5">
                   {bill.pawnNumber}
                 </span>
               </div>
@@ -362,7 +362,7 @@ export const BillDetailModal: React.FC<BillDetailModalProps> = ({
               </div>
               <div>
                 <span className="font-semibold text-slate-600">வழங்கப்பட்ட அடகுத் தொகை: </span>
-                <span className="font-black text-base text-emerald-900">
+                <span className="font-black text-base text-brand-indigo print:text-black">
                   ₹ {bill.pawnAmount?.toLocaleString('en-IN')}
                 </span>
               </div>

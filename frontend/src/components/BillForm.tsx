@@ -185,9 +185,9 @@ export const BillForm: React.FC<BillFormProps> = ({ onBillCreated }) => {
   return (
     <form onSubmit={handleSubmit} className="max-w-5xl mx-auto space-y-6">
       {/* Header Banner */}
-      <div className="bg-brand-surface border border-brand-border p-5 rounded-2xl shadow-card flex items-center justify-between">
+      <div className="bg-gradient-to-r from-brand-mint/45 via-brand-surface to-brand-gold/15 border border-brand-border p-5 rounded-2xl shadow-card flex items-center justify-between">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-text flex items-center gap-2">
+          <h2 className="font-title text-xl sm:text-2xl font-bold text-brand-text flex items-center gap-2">
             <Sparkles className="w-6 h-6 text-brand-primary" />
             <span>புதிய அடகு ரசீது (New Pawn Bill)</span>
           </h2>
@@ -208,7 +208,7 @@ export const BillForm: React.FC<BillFormProps> = ({ onBillCreated }) => {
       <div className="bg-white border border-brand-border p-6 rounded-2xl shadow-card">
         <div className="flex items-center gap-2 pb-4 mb-4 border-b border-brand-border">
           <User className="w-5 h-5 text-brand-primary" />
-          <h3 className="text-sm font-bold text-brand-text uppercase tracking-wider">
+          <h3 className="font-title text-sm font-bold text-brand-text uppercase tracking-wider">
             பிரிவு 1: வாடிக்கையாளர் விவரங்கள் (Section A: Customer Details)
           </h3>
         </div>
@@ -306,7 +306,7 @@ export const BillForm: React.FC<BillFormProps> = ({ onBillCreated }) => {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-brand-border gap-2">
           <div className="flex items-center gap-2">
             <Scale className="w-5 h-5 text-brand-primary" />
-            <h3 className="text-sm font-bold text-brand-text uppercase tracking-wider">
+            <h3 className="font-title text-sm font-bold text-brand-text uppercase tracking-wider">
               பிரிவு 2: அடகு பொருட்கள் விவரம் (Section B: Pledged Items)
             </h3>
           </div>
@@ -431,7 +431,7 @@ export const BillForm: React.FC<BillFormProps> = ({ onBillCreated }) => {
       <div className="bg-white border border-brand-border p-6 rounded-2xl shadow-card space-y-4">
         <div className="flex items-center gap-2 pb-3 border-b border-brand-border">
           <IndianRupee className="w-5 h-5 text-brand-primary" />
-          <h3 className="text-sm font-bold text-brand-text uppercase tracking-wider">
+          <h3 className="font-title text-sm font-bold text-brand-text uppercase tracking-wider">
             பிரிவு 3: மதிப்பீடு & அடகுத் தொகை (Section C: Financials)
           </h3>
         </div>
@@ -478,7 +478,7 @@ export const BillForm: React.FC<BillFormProps> = ({ onBillCreated }) => {
           </div>
         </div>
 
-        <div className="p-3 bg-brand-surface border border-brand-border rounded-xl text-xs flex items-center gap-2 text-brand-text">
+        <div className="p-3 bg-brand-mint/45 border border-brand-primary/25 rounded-xl text-xs flex items-center gap-2 text-brand-text">
           <CheckCircle2 className="w-4 h-4 text-brand-primary flex-shrink-0" />
           <span>
             அடகுத் தொகை தமிழில் தானாக கணக்கிடப்பட்டு ரசீதில் பதிவு செய்யப்படும் (Pawn amount in Tamil words recorded on bill).
@@ -497,7 +497,7 @@ export const BillForm: React.FC<BillFormProps> = ({ onBillCreated }) => {
             <span>ரசீது உருவாக்குகிறது (Generating Bill)...</span>
           ) : (
             <>
-              <CheckCircle2 className="w-5 h-5 text-brand-accent" />
+              <CheckCircle2 className="w-5 h-5 text-brand-gold" />
               <span>ரசீது உருவாக்கு (Generate Pawn Bill)</span>
             </>
           )}

@@ -75,9 +75,9 @@ export const StorageDashboard: React.FC = () => {
   return (
     <div className="max-w-6xl mx-auto space-y-6">
       {/* Title Header */}
-      <div className="bg-brand-surface border border-brand-border p-5 rounded-2xl shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="bg-gradient-to-r from-brand-mint/45 via-brand-surface to-brand-gold/15 border border-brand-border p-5 rounded-2xl shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-brand-text flex items-center gap-2">
+          <h2 className="font-title text-xl sm:text-2xl font-bold text-brand-text flex items-center gap-2">
             <HardDrive className="w-6 h-6 text-brand-primary" />
             <span>சேமிப்பு & காப்புநகல் மேலாண்மை (Storage & Backup Dashboard)</span>
           </h2>
@@ -132,7 +132,7 @@ export const StorageDashboard: React.FC = () => {
 
         {/* Photos */}
         <div className="bg-white p-5 rounded-2xl border border-brand-border shadow-card flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-primary">
+          <div className="p-3 rounded-xl bg-brand-mint/50 border border-brand-primary/20 text-brand-indigo">
             <Camera className="w-6 h-6" />
           </div>
           <div>
@@ -146,7 +146,7 @@ export const StorageDashboard: React.FC = () => {
 
         {/* Generated Bills */}
         <div className="bg-white p-5 rounded-2xl border border-brand-border shadow-card flex items-center gap-4">
-          <div className="p-3 rounded-xl bg-brand-surface border border-brand-border text-brand-primary">
+          <div className="p-3 rounded-xl bg-brand-gold/25 border border-brand-gold/50 text-brand-umber">
             <FileText className="w-6 h-6" />
           </div>
           <div>
@@ -175,7 +175,7 @@ export const StorageDashboard: React.FC = () => {
 
       {/* Disk Space Usage Bar */}
       <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-card space-y-3">
-        <h3 className="text-xs font-bold text-brand-text uppercase tracking-wider flex items-center gap-2">
+        <h3 className="font-title text-xs font-bold text-brand-text uppercase tracking-wider flex items-center gap-2">
           <HardDrive className="w-4 h-4 text-brand-primary" />
           <span>கணினி வட்டு இடம் (Disk Space Status)</span>
         </h3>
@@ -212,7 +212,7 @@ export const StorageDashboard: React.FC = () => {
       <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-card space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-brand-border gap-3">
           <div>
-            <h3 className="text-base font-bold text-brand-text flex items-center gap-2">
+            <h3 className="font-title text-base font-bold text-brand-text flex items-center gap-2">
               <ShieldCheck className="w-5 h-5 text-brand-primary" />
               <span>காப்புநகல் எடு (Execute Backup: Local Computer & USB)</span>
             </h3>
@@ -227,7 +227,7 @@ export const StorageDashboard: React.FC = () => {
             disabled={backingUp}
             className="flex items-center justify-center gap-2 px-6 py-2.5 bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm transition disabled:opacity-50"
           >
-            <Archive className="w-4 h-4 text-brand-accent" />
+            <Archive className="w-4 h-4 text-brand-gold" />
             <span>{backingUp ? 'காப்புநகல் எடுக்கப்படுகிறது...' : 'காப்புநகல் எடு (Run Backup)'}</span>
           </button>
         </div>
@@ -304,8 +304,8 @@ export const StorageDashboard: React.FC = () => {
                     </>
                   ) : backupResult.usbStatus === 'USB_UNAVAILABLE' ? (
                     <>
-                      <Disc className="w-4 h-4 text-amber-600" />
-                      <span className="text-amber-800">USB இயக்கி கிடைக்கவில்லை (USB Unavailable)</span>
+                      <Disc className="w-4 h-4 text-brand-umber" />
+                      <span className="text-brand-umber">USB இயக்கி கிடைக்கவில்லை (USB Unavailable)</span>
                     </>
                   ) : (
                     <>

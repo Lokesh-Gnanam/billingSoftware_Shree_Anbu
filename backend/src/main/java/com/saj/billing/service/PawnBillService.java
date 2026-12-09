@@ -14,9 +14,13 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.Base64;
 import java.util.List;
 import java.util.UUID;
 
@@ -209,26 +213,60 @@ public class PawnBillService {
         return pawnBillRepository.save(bill);
     }
 
+    private String loadLogoDataUri() {
+        try (InputStream is = PawnBillService.class.getResourceAsStream("/static/saj-logo.png")) {
+            if (is == null) return null;
+            byte[] bytes = is.readAllBytes();
+            return "data:image/png;base64," + Base64.getEncoder().encodeToString(bytes);
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    private String loadCustomerPhotoDataUri(Customer customer) {
+        if (customer == null || customer.getPhotoPath() == null || customer.getPhotoPath().isBlank()) {
+            return null;
+        }
+        try {
+            Path path = Path.of(customer.getPhotoPath());
+            if (!Files.exists(path)) return null;
+            byte[] bytes = Files.readAllBytes(path);
+            return "data:image/jpeg;base64," + Base64.getEncoder().encodeToString(bytes);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
     private String generateBillHtml(PawnBill bill, boolean isDuplicate) {
+        String logoDataUri = loadLogoDataUri();
+        String customerPhotoDataUri = loadCustomerPhotoDataUri(bill.getCustomer());
+
         StringBuilder sb = new StringBuilder();
-        sb.append("<!DOCTYPE html><html><head><meta charset='UTF-8'><style>")
-          .append("body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; margin: 20px; color: #1e293b; }")
-          .append(".header { text-align: center; border-bottom: 2px solid #b45309; padding-bottom: 10px; }")
-          .append(".title { font-size: 24px; font-weight: bold; color: #b45309; margin: 0; }")
-          .append(".subtitle { font-size: 14px; color: #64748b; margin: 4px 0; }")
+        sb.append("<!DOCTYPE html><html lang='ta'><head><meta charset='UTF-8'><style>")
+          .append("@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Meera+Inimai&display=swap');")
+          .append("body { font-family: 'DM Sans', 'Meera Inimai', 'Segoe UI', Tahoma, Arial, sans-serif; margin: 20px; color: #231651; background: #ffffff; }")
+          .append(".header { text-align: center; border-bottom: 2px solid #231651; padding-bottom: 12px; }")
+          .append(".logo { max-height: 76px; width: auto; max-width: 280px; object-fit: contain; display: block; margin: 0 auto 6px auto; }")
+          .append(".title { font-size: 24px; font-weight: bold; color: #231651; margin: 0; }")
+          .append(".subtitle { font-size: 13px; color: #593D3B; font-weight: 700; letter-spacing: 0.05em; margin: 4px 0; }")
           .append(".duplicate-badge { background: #dc2626; color: white; padding: 4px 12px; font-weight: bold; display: inline-block; border-radius: 4px; margin-top: 5px; }")
-          .append(".bill-meta { display: flex; justify-content: space-between; margin-top: 15px; border-bottom: 1px dashed #cbd5e1; padding-bottom: 10px; }")
+          .append(".bill-meta { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 15px; border: 1px solid #E4DAEF; border-radius: 8px; padding: 12px; }")
           .append(".meta-col { flex: 1; }")
+          .append(".photo-box { width: 110px; height: 130px; border: 1px solid #E4DAEF; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #F7F4FB; flex-shrink: 0; }")
+          .append(".photo-box img { width: 100%; height: 100%; object-fit: cover; }")
           .append(".items-table { width: 100%; border-collapse: collapse; margin-top: 15px; }")
-          .append(".items-table th, .items-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }")
-          .append(".items-table th { background: #f8fafc; font-weight: 600; }")
-          .append(".total-row { font-weight: bold; background: #fef3c7; }")
-          .append(".tamil-words { margin-top: 15px; padding: 10px; background: #f1f5f9; border-left: 4px solid #b45309; font-weight: 600; }")
-          .append(".footer { margin-top: 30px; font-size: 11px; text-align: center; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 10px; }")
+          .append(".items-table th, .items-table td { border: 1px solid #E4DAEF; padding: 8px; text-align: left; }")
+          .append(".items-table th { background: #F7F4FB; color: #231651; font-weight: 600; }")
+          .append(".total-row { font-weight: bold; background: #D6FFF6; color: #231651; }")
+          .append(".tamil-words { margin-top: 15px; padding: 10px; background: #F7F4FB; border-left: 4px solid #9368B7; font-weight: 600; }")
+          .append(".footer { margin-top: 30px; font-size: 11px; text-align: center; color: #593D3B; border-top: 1px solid #E4DAEF; padding-top: 10px; }")
           .append("</style></head><body>");
 
-        sb.append("<div class='header'>")
-          .append("<h1 class='title'>ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்</h1>")
+        sb.append("<div class='header'>");
+        if (logoDataUri != null) {
+            sb.append("<img src='").append(logoDataUri).append("' alt='Sree Anbu Jewellers Logo' class='logo' />");
+        }
+        sb.append("<h1 class='title'>ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்</h1>")
           .append("<div class='subtitle'>SREE ANBU JEWELLERS & FINANCE – PAWN BILL</div>");
 
         if (isDuplicate || Boolean.TRUE.equals(bill.getIsDuplicate())) {
@@ -240,15 +278,22 @@ public class PawnBillService {
         sb.append("<div class='bill-meta'>")
           .append("<div class='meta-col'>")
           .append("<div><strong>Bill ID:</strong> ").append(bill.getBillId()).append("</div>")
-          .append("<div><strong>அடகு எண் (Pawn No):</strong> <span style='font-size: 16px; font-weight: bold; color: #b45309;'>").append(bill.getPawnNumber()).append("</span></div>")
+          .append("<div><strong>அடகு எண் (Pawn No):</strong> <span style='font-size: 16px; font-weight: bold; color: #9368B7;'>").append(bill.getPawnNumber()).append("</span></div>")
           .append("<div><strong>Date (தேதி):</strong> ").append(bill.getPawnDate()).append("</div>")
           .append("</div>")
-          .append("<div class='meta-col' style='text-align: right;'>")
+          .append("<div class='meta-col'>")
           .append("<div><strong>Customer (பெயர்):</strong> ").append(bill.getCustomer().getName()).append("</div>")
           .append("<div><strong>Phone:</strong> ").append(bill.getCustomer().getPhone() != null ? bill.getCustomer().getPhone() : "-").append("</div>")
           .append("<div><strong>Village & PIN:</strong> ").append(bill.getCustomer().getVillage()).append(" - ").append(bill.getCustomer().getPinCode()).append("</div>")
           .append("<div><strong>Address:</strong> ").append(bill.getCustomer().getAddress()).append("</div>")
           .append("</div>")
+          .append("<div class='photo-box'>");
+        if (customerPhotoDataUri != null) {
+            sb.append("<img src='").append(customerPhotoDataUri).append("' alt='Customer Photo' />");
+        } else {
+            sb.append("<span style='font-size:11px;color:#593D3B;'>No Photo</span>");
+        }
+        sb.append("</div>")
           .append("</div>");
 
         sb.append("<table class='items-table'><thead><tr>")
@@ -277,7 +322,7 @@ public class PawnBillService {
 
         sb.append("<div style='margin-top: 15px; display: flex; justify-content: space-between;'>")
           .append("<div><strong>மதிப்பீடு (Valuation):</strong> Rs. ").append(bill.getValuation()).append("</div>")
-          .append("<div><strong>அடகுத் தொகை (Pawn Amount):</strong> <span style='font-size: 18px; font-weight: bold; color: #047857;'>Rs. ").append(bill.getPawnAmount()).append("</span></div>")
+          .append("<div><strong>அடகுத் தொகை (Pawn Amount):</strong> <span style='font-size: 18px; font-weight: bold; color: #231651;'>Rs. ").append(bill.getPawnAmount()).append("</span></div>")
           .append("</div>");
 
         sb.append("<div class='tamil-words'>தொகை தமிழில்: ").append(bill.getPawnAmountWordsTamil()).append("</div>");

@@ -69,7 +69,7 @@ export const BillList: React.FC<BillListProps> = ({ onSelectBill }) => {
       <div className="bg-white p-6 rounded-2xl border border-brand-border shadow-card space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-brand-text flex items-center gap-2">
+            <h2 className="font-title text-xl sm:text-2xl font-bold text-brand-text flex items-center gap-2">
               <FileText className="w-6 h-6 text-brand-primary" />
               <span>அடகு பதிவுகள் தேடல் (Pawn Records Search)</span>
             </h2>
@@ -175,7 +175,7 @@ export const BillList: React.FC<BillListProps> = ({ onSelectBill }) => {
                     <td className="p-3.5 text-center">
                       <div className="flex items-center justify-center gap-1">
                         {b.status === 'ACTIVE' ? (
-                          <span className="px-2.5 py-0.5 bg-brand-surface border border-brand-border text-brand-primary text-[10px] font-bold rounded-full">
+                          <span className="px-2.5 py-0.5 bg-brand-mint border border-brand-primary/30 text-brand-text text-[10px] font-bold rounded-full">
                             ACTIVE
                           </span>
                         ) : (
@@ -184,7 +184,7 @@ export const BillList: React.FC<BillListProps> = ({ onSelectBill }) => {
                           </span>
                         )}
                         {b.isDuplicate && (
-                          <span className="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[10px] font-bold rounded-full">
+                          <span className="px-2 py-0.5 bg-brand-gold/30 border border-brand-gold text-brand-umber text-[10px] font-bold rounded-full">
                             DUP
                           </span>
                         )}

@@ -21,33 +21,24 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isOnline = !backendError && health && health.status === 'UP';
 
   return (
-    <header className="bg-white border-b border-brand-border shadow-soft sticky top-0 z-30">
+    <header className="bg-white border-b border-brand-border shadow-soft sticky top-0 z-30 no-print">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
-          {/* Logo & Brand Name */}
-          <div className="flex items-center gap-3.5">
-            <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-brand-surface border border-brand-border p-1.5 shadow-sm overflow-hidden flex-shrink-0">
+          {/* Official Brand Logo */}
+          <div className="flex items-center flex-shrink-0">
+            <div className="flex items-center justify-center h-14 w-auto max-w-[230px] px-1 py-1 overflow-hidden">
               {!logoError ? (
                 <img
                   src={sajLogo}
                   alt="Sree Anbu Jewellers & Finance Logo"
-                  className="h-full w-full object-contain"
+                  className="h-full w-auto max-h-12 object-contain"
                   onError={() => setLogoError(true)}
                 />
               ) : (
-                <div className="w-full h-full rounded-lg bg-brand-primary text-white flex items-center justify-center font-bold text-xs">
+                <div className="w-12 h-10 rounded-xl bg-brand-primary text-white flex items-center justify-center font-title font-bold text-sm">
                   SAJ
                 </div>
               )}
-            </div>
-
-            <div className="flex flex-col">
-              <span className="font-extrabold text-base sm:text-lg text-brand-text leading-tight tracking-tight">
-                ஸ்ரீ அன்பு ஜூவல்லர்ஸ் & பைனான்ஸ்
-              </span>
-              <span className="text-[11px] font-bold text-brand-secondary tracking-wider uppercase mt-0.5">
-                SREE ANBU JEWELLERS & FINANCE • BILLING DESKTOP
-              </span>
             </div>
           </div>
 
@@ -93,8 +84,8 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Status Indicators: Business Date & Database Connection */}
           <div className="flex items-center gap-3">
             {/* Current Business Date */}
-            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-brand-surface border border-brand-border rounded-xl text-xs">
-              <Calendar className="w-3.5 h-3.5 text-brand-primary" />
+            <div className="hidden md:flex items-center gap-2 px-3 py-1.5 bg-brand-gold/15 border border-brand-gold/50 rounded-xl text-xs">
+              <Calendar className="w-3.5 h-3.5 text-brand-umber" />
               <div className="text-left">
                 <div className="text-[10px] text-brand-secondary font-medium leading-none">வணிக தேதி (Date)</div>
                 <div className="text-xs font-bold text-brand-text leading-tight mt-0.5">
@@ -105,7 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Backend & DB Status */}
             {isOnline ? (
-              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-surface border border-brand-border text-brand-text text-xs font-semibold rounded-xl shadow-sm">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-mint border border-brand-primary/30 text-brand-text text-xs font-semibold rounded-xl shadow-sm">
                 <ShieldCheck className="w-4 h-4 text-brand-primary" />
                 <span>SQLite Online</span>
               </div>

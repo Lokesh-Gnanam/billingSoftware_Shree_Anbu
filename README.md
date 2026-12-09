@@ -137,3 +137,8 @@ All 14 unit and integration tests execute and pass:
 4. `TamilNumberToWordsConverterTest`:
    - Number to Tamil words conversion for currency amounts (e.g. `ரூபாய் மட்டும்`)
 
+
+
+
+   
+java -jar target\billing-backend-1.0.1-SNAPSHOT.jar

@@ -347,7 +347,7 @@ export const WebcamCapture: React.FC<WebcamCaptureProps> = ({
             disabled={isStarting}
             className="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 bg-brand-primary hover:bg-brand-primary-hover text-white text-xs font-bold rounded-lg shadow-sm transition disabled:opacity-50"
           >
-            <Camera className="w-4 h-4 text-brand-accent" />
+            <Camera className="w-4 h-4 text-brand-gold" />
             <span>கேமரா திற (Open Camera)</span>
           </button>
         )}

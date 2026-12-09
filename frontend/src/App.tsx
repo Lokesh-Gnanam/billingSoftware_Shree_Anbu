@@ -44,7 +44,7 @@ export const App: React.FC = () => {
       />
 
       {/* Main Content Workspace */}
-      <main className="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+      <main className={`flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8${selectedBill ? ' no-print' : ''}`}>
         {activeTab === 'new-bill' && <BillForm onBillCreated={handleBillCreated} />}
         {activeTab === 'records' && <BillList onSelectBill={setSelectedBill} />}
         {activeTab === 'storage' && <StorageDashboard />}
